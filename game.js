@@ -318,9 +318,9 @@ function okSite(x,y,type){var t=tt(x,y),i,th,o;if(t!==2&&t!==3)return false;if(t
 function findSiteRand(f,type){var F=fac[f],O=org(f,type),r0=O[2]!==undefined?O[2]:7+(F.c.house+F.c.farm+F.c.pen)*1.8,k,a,r,x,y;
  for(k=0;k<50;k++){a=Math.random()*6.283;r=type==="tower"?5+r0*.55+Math.random()*r0*.5:4+Math.random()*r0;x=O[0]+Math.cos(a)*r;y=O[1]+Math.sin(a)*r;if(okSite(x,y,type))return[x,y];}return null;}
 function findSite(f,type){if(!fac[f].tech.plan)return findSiteRand(f,type);var F=fac[f],O=org(f,type),cx=Math.round(O[0]),cy=Math.round(O[1]),n=O[2]!==undefined?0:F.c[type]||0,i,j,k,x,y,d,sc,bs=1e9,best=null,ring=type==="tower"||type==="wall",mid=type==="store"||type==="market"||type==="forge",mn=type==="house"?10:type==="farm"?13:type==="pen"?18:3.5,ox=mid?4:0,oy=mid?3.5:0;
- if(ring){var R=13+Math.min(20,(F.c.house+F.c.farm)*1.2),A=n*2.399+(type==="wall"?1.2:0),an,r;
+ if(ring){var R=13+(F.c.house+F.c.farm)*1.2,A=n*2.399+(type==="wall"?1.2:0),an,r;
   for(k=0;k<30;k++){an=A+(k%2?1:-1)*Math.ceil(k/2)*.28;for(r=R;r<=R+4;r+=2){x=cx+Math.cos(an)*r;y=cy+Math.sin(an)*r;if(okSite(x,y,type))return[x,y];}}return null;}
- for(i=-9;i<=9;i++)for(j=-9;j<=9;j++){x=cx+i*8+ox;y=cy+j*7+oy;d=Math.hypot(x-cx,y-cy);if(d<mn||(mid&&d>18))continue;sc=d+(Math.atan2(j,i)+3.15)*.04;if(sc<bs&&okSite(x,y,type)){bs=sc;best=[x,y];}}
+ for(i=-14;i<=14;i++)for(j=-14;j<=14;j++){x=cx+i*8+ox;y=cy+j*7+oy;d=Math.hypot(x-cx,y-cy);if(d<mn)continue;sc=d+(Math.atan2(j,i)+3.15)*.04;if(sc<bs&&okSite(x,y,type)){bs=sc;best=[x,y];}}
  return best;}
 function mk(u,type,need,cost){
  if(B.filter(function(q){return q.f===u.f&&!q.done&&!q.dead;}).length>=2)return false;var p=findSite(u.f,type);if(!p)return false;
