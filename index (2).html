@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Thế giới người que v15</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Thế giới người que</h1>
+  <div class="acts">
+    <button id="bNat" aria-pressed="false">Quốc gia</button>
+    <button id="bFav" aria-pressed="false" aria-label="Yêu thích">⭐</button><button id="bLog" aria-pressed="false">Lịch sử<span class="bdg" id="bdg" hidden></span></button>
+    <button id="fast" aria-pressed="false">⏩ x1</button>
+    <button id="pause" aria-pressed="false">⏸ Dừng</button>
+    <button id="neu">☰ Menu</button>
+  </div>
+</header>
+<div id="stage"><canvas id="cv" aria-label="Bản đồ thế giới"></canvas><button id="fit" aria-label="Vừa màn">⛶</button><div id="toast"></div></div>
+<div id="hub" hidden></div>
+<div id="menu" class="mn"><div class="mc"><h2>Thế giới người que</h2>
+<div id="mHome" class="mc" style="padding:0;border:0;box-shadow:none;background:none"><button id="mNew" class="pri">Chơi mới</button><button id="mCont">Chơi tiếp</button><button id="mBack" hidden>Quay lại ván đang chơi</button><p id="mMsg"></p></div>
+<div id="mSize" class="mc" style="padding:0;border:0;box-shadow:none;background:none" hidden><p>Chọn độ to của bản đồ</p>
+<button data-n="256">Nhỏ<small>256 × 256 · chạy mượt, nước ít chỗ</small></button><button data-n="384">Vừa<small>384 × 384</small></button><button data-n="512">Lớn<small>512 × 512</small></button><button data-n="768" class="pri">Khổng lồ<small>768 × 768 · rất rộng, nhiều quốc gia hơn · máy yếu có thể nặng</small></button><button id="mSB">← Quay lại</button></div></div></div>
+<div class="tools"><div class="row" id="tools"></div></div>
+<script src="render.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
